@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      position: relative;
+      width: 360px;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      margin-right: 10px;
+    }
+
+    #noBtn {
+      background: #999;
+      color: white;
+      position: absolute;
+      left: 200px;
+      top: 220px;
+    }
+
+    #pleaseText {
+      margin-top: 20px;
+      color: #ff4d6d;
+      font-size: 18px;
+      display: none;
+    }
+
+    img {
+      display: none;
+      margin: 20px auto;
+      border-radius: 15px;
+    }
+
+    #cuteGif {
+      width: 210px;
+    }
+
+    #happyGif {
+      width: 280px;
+      animation: bounce 1.2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Fireworks */
+    .firework {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: explode 1.2s ease-out forwards;
+      z-index: 1;
+    }
+
+    @keyframes explode {
+      from {
+        transform: scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: scale(6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="card">
+    <h1>Gaurav 💖<br>Will you be my Valentine?</h1>
+
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 🙈</button>
+
+    <div id="pleaseText">Please say yes 🥺💘</div>
+
+    <!-- Cute GIF -->
+    <img id="cuteGif"
+      src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExb2J1dWk3bGZ6eGxsbmI1d2M0NW9tOWVjOWp6dTR0NHFpbmF4dDRqNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/MDJ9IbxxvDUQM/giphy.gif"
+      alt="cute gif">
+
+    <!-- New Happy GIF -->
+    <img id="happyGif"
+      src="https://media.giphy.com/media/OR1aQzSbvf4DrgX22C/giphy.gif"
+      alt="happy celebration gif">
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const pleaseText = document.getElementById("pleaseText");
+      const cuteGif = document.getElementById("cuteGif");
+      const happyGif = document.getElementById("happyGif");
+      const container = document.getElementById("card");
+
+      const startTime = Date.now();
+
+      function moveNoButton() {
+        const elapsed = Date.now() - startTime;
+
+        if (elapsed < 10000) {
+          const maxX = container.clientWidth - noBtn.offsetWidth;
+          const maxY = container.clientHeight - noBtn.offsetHeight;
+
+          noBtn.style.left = Math.random() * maxX + "px";
+          noBtn.style.top = Math.random() * maxY + "px";
+        } else {
+          noBtn.disabled = true;
+          noBtn.style.background = "#ccc";
+          noBtn.style.cursor = "not-allowed";
+          pleaseText.style.display = "block";
+          cuteGif.style.display = "block";
+        }
+      }
+
+      noBtn.addEventListener("mouseenter", moveNoButton);
+
+      function createFirework() {
+        const firework = document.createElement("div");
+        firework.className = "firework";
+
+        const colors = ["#ff4d6d", "#ffd166", "#06d6a0", "#118ab2", "#ef476f"];
+        firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        firework.style.left = Math.random() * window.innerWidth + "px";
+        firework.style.top = Math.random() * window.innerHeight + "px";
+
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1200);
+      }
+
+      yesBtn.addEventListener("click", () => {
+        container.innerHTML = `
+          <h1>Yaaay!!! 💕💍</h1>
+          <p style="font-size:20px;color:#ff4d6d;">
+            Happy Valentine’s Day, Gaurav ❤️
+          </p>
+        `;
+
+        happyGif.style.display = "block";
+        container.appendChild(happyGif);
+
+        // STRONG fireworks celebration 🎆🎆🎆
+        let count = 0;
+        const fireworkInterval = setInterval(() => {
+          for (let i = 0; i < 6; i++) {
+            createFirework();
+          }
+          count++;
+          if (count > 12) clearInterval(fireworkInterval);
+        }, 250);
+      });
+
+    });
+  </script>
+
+</body>
+</html>
